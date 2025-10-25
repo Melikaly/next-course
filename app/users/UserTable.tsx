@@ -1,6 +1,7 @@
 import React from "react";
-import sort from 'fast-sort';
 import Link from "next/link";
+import { sort } from "fast-sort";
+
 interface User {
   id: number;
   name: string;
