@@ -1,4 +1,3 @@
-import { error } from "console";
 import { NextRequest, NextResponse } from "next/server";
 
 export function GET(
@@ -30,5 +29,18 @@ export async function PUT(
 
   // Update the user
   // Return the updated user
-  return NextResponse.json({id: 1, name: body.name})
+  return NextResponse.json({ id: 1, name: body.name });
+}
+
+export function DELETE(
+  request: NextRequest,
+  { params }: { params: { id: number } }
+) {
+  // fetch user from the db
+  // If not found, return 404
+  if (params.id > 10)
+    return NextResponse.json({ error: "User not found" }, { status: 404 });
+  // else, delete the user
+  // return 200
+  return NextResponse.json({});
 }
