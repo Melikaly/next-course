@@ -1,24 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 import schema from "../schema";
+import { prisma } from "@/prisma/client";
 
-export function GET(
+export async function GET(
   request: NextRequest,
-  { params }: { params: { id: number } }
+  { params }: { params: { id: string } }
 ) {
-  // fetch data from a database
-  // of not found , return 404 error
-  // else return data
-  if (params.id > 10)
+  const user = await prisma.user.findUnique({
+    where: { id: parseInt(params.id) },
+  });
+  if (!user)
     return NextResponse.json({ error: "User not found" }, { status: 404 });
-  return NextResponse.json({ id: 1, name: "Mosh" });
+  return NextResponse.json(user);
 }
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: number } }
+  { params }: { params: { id: string } }
 ) {
   // Validate the request body
-  // If invalid, return 400 
+  // If invalid, return 400
   const body = await request.json();
   const validation = schema.safeParse(body);
   if (!validation.success)
@@ -26,7 +27,7 @@ export async function PUT(
 
   // Fetch the user with the given id
   // If doesn't exist, return 404
-  if (params.id > 10)
+  if (parseInt(params.id) > 10)
     return NextResponse.json({ error: "User not found" }, { status: 404 });
 
   // Update the user
@@ -36,11 +37,11 @@ export async function PUT(
 
 export function DELETE(
   request: NextRequest,
-  { params }: { params: { id: number } }
+  { params }: { params: { id: string } }
 ) {
   // fetch user from the db
   // If not found, return 404
-  if (params.id > 10)
+  if (parseInt(params.id) > 10)
     return NextResponse.json({ error: "User not found" }, { status: 404 });
   // else, delete the user
   // return 200
