@@ -26,13 +26,27 @@ export async function PUT(
     return NextResponse.json(validation.error.errors, { status: 400 });
 
   // Fetch the user with the given id
+  const user = await prisma.user.findUnique({
+    where: {
+      id: parseInt(params.id),
+    },
+  });
   // If doesn't exist, return 404
-  if (parseInt(params.id) > 10)
+  if (!user)
     return NextResponse.json({ error: "User not found" }, { status: 404 });
 
   // Update the user
+  const updatedUser = await prisma.user.update({
+    where: {
+      id: user.id,
+    },
+    data: {
+      name: body.name,
+      email: body.email,
+    },
+  });
   // Return the updated user
-  return NextResponse.json({ id: 1, name: body.name });
+  return NextResponse.json(updatedUser);
 }
 
 export function DELETE(
