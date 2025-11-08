@@ -49,15 +49,21 @@ export async function PUT(
   return NextResponse.json(updatedUser);
 }
 
-export function DELETE(
+export async function DELETE(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
   // fetch user from the db
+  const user = await prisma.user.findUnique({
+    where: { id: parseInt(params.id) },
+  });
   // If not found, return 404
-  if (parseInt(params.id) > 10)
+  if (!user)
     return NextResponse.json({ error: "User not found" }, { status: 404 });
   // else, delete the user
+  const deletedUser = await prisma.user.delete({
+    where: { id: user.id },
+  });
   // return 200
   return NextResponse.json({});
 }
