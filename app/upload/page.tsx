@@ -13,6 +13,11 @@ const UploadPage = () => {
     {publicId && <CldImage alt={"a painting image"} src={publicId} width={270} height={180} />}
       <CldUploadWidget
         uploadPreset="gabybtf"
+        options={{
+          sources: ["local"],
+          multiple: false,
+          maxFiles: 5,
+        }}
         onUpload={(result, widget) => {
           if (result.event !== "success") return;
           const info = result.info as cloudinaryResult;
