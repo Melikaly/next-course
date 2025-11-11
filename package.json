@@ -36,7 +36,7 @@
   "devDependencies": {
     "@react-email/preview-server": "^5.0.1",
     "@types/bcrypt": "^5.0.0",
-    "@types/lodash": "^4.14.197",
+    "@types/lodash": "^4.17.20",
     "daisyui": "^3.5.1",
     "encoding": "^0.1.13",
     "prisma": "^6.18.0",
