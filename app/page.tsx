@@ -1,3 +1,5 @@
+import { Metadata } from "next/types";
+
 export default async function Home() {
   return (
     <main className="relative h-screen">
@@ -5,3 +7,13 @@ export default async function Home() {
     </main>
   );
 }
+
+export async function generateMetadata(): Promise<Metadata>{
+  const product = await fetch("");
+
+  return {
+     title: "product.title",
+     description: "..."
+  }
+}
+
