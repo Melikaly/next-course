@@ -6,11 +6,11 @@ import AuthProvider from "./auth/provider";
 import localFont from "next/font/local";
 import GoogleAnalyticsScript from "./GoogleAnalyticsScript";
 
-const inter = Inter({ subsets: ["latin"] });
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
+// const inter = Inter({ subsets: ["latin"] });
+// const roboto = Roboto({
+//   subsets: ["latin"],
+//   weight: ["400", "500"],
+// });
 
 const poppins = localFont({
   src: "../public/fonts/poppins-regular-webfont.woff2",
